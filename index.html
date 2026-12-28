@@ -5,62 +5,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arcbit Games - Jogos</title>
 <meta name="description" content="Arcbit Games. Jogos para Android: Salário Mínimo Simulator e Avoid - Você consegue?">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="salario-icone.png">
 <style>
-body{font-family:system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#222;line-height:1.5}
-a{color:#1a5fd0}
-.marca{background:#000;border-radius:10px;margin:0 0 16px;text-align:center;line-height:0}
-.marca img{max-width:100%;height:auto}
-h2{margin-top:2.4em}
-.jogo{display:flex;gap:16px;align-items:center;margin-top:2.4em}
-.jogo h2{margin:0}
-.jogo p{margin:2px 0 0;color:#555}
-.icone{width:72px;height:72px;border-radius:14px;image-rendering:pixelated}
-.destaque{display:block;width:100%;height:auto;border-radius:8px;margin:16px 0;image-rendering:pixelated}
-.telas{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.telas img{width:144px;height:288px;border-radius:6px;image-rendering:pixelated;flex:none}
-ul{padding-left:1.2em}
-.loja{display:inline-block;background:#1a5fd0;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600}
-hr{border:0;border-top:1px solid #ddd;margin:2.6em 0 0}
-footer{margin:3em 0 2em;color:#777;font-size:.9em}
+:root{--fundo:#0c0e13;--cartao:#151922;--borda:#272d3a;--texto:#eceef3;--fraco:#9ba4b5;--verde:#35e03a;--verde-esc:#1c9a22}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--verde)}
+img{max-width:100%}
+
+.topo{background:#000;border-bottom:4px solid var(--verde);text-align:center;padding:36px 20px 28px}
+.topo h1{margin:0;line-height:0}
+.topo img{width:340px;height:auto}
+.topo p{margin:10px 0 0;color:var(--fraco);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+
+main{max-width:920px;margin:0 auto;padding:40px 20px 20px}
+.rotulo{color:var(--verde);font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
+
+.jogo{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;overflow:hidden;margin-bottom:28px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.capa{display:block;width:100%;height:auto;image-rendering:pixelated;border-bottom:1px solid var(--borda)}
+.corpo{padding:26px 28px 30px}
+.cab{display:flex;align-items:center;gap:16px}
+.icone{width:76px;height:76px;border-radius:18px;image-rendering:pixelated;flex:none;box-shadow:0 0 0 1px var(--borda)}
+.cab h2{margin:0;font-size:1.65rem;line-height:1.15;letter-spacing:-.01em}
+.cab span{display:block;color:var(--fraco);font-size:.92rem;margin-top:4px}
+.chamada{font-size:1.15rem;font-weight:600;margin:22px 0 8px}
+.corpo p{margin:0 0 14px;color:#cfd4de}
+.itens{list-style:none;padding:0;margin:18px 0 24px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.itens li{background:#10131a;border:1px solid var(--borda);border-left:3px solid var(--verde);border-radius:8px;padding:10px 14px;font-size:.93rem;color:#d7dbe4}
+.telas{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;margin:0 -2px 10px;scrollbar-color:var(--borda) transparent}
+.telas img{width:172px;height:344px;border-radius:10px;image-rendering:pixelated;flex:none;border:1px solid var(--borda)}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:8px}
+.botao{display:inline-block;background:var(--verde);color:#04130a;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:10px;box-shadow:0 4px 0 var(--verde-esc);transition:transform .08s,box-shadow .08s}
+.botao:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--verde-esc)}
+.botao:active{transform:translateY(3px);box-shadow:0 1px 0 var(--verde-esc)}
+.acoes a.fino{color:var(--fraco);font-size:.92rem}
+.nota{color:var(--fraco);font-size:.86rem;margin-top:18px}
+
+.simples .corpo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.simples h2{margin:0;font-size:1.35rem}
+.simples .cab span{font-size:.9rem}
+.coracao{width:60px;height:60px;border-radius:14px;background:#000;display:grid;place-items:center;flex:none;box-shadow:0 0 0 1px var(--borda)}
+
+footer{max-width:920px;margin:0 auto;padding:8px 20px 48px;color:var(--fraco);font-size:.88rem;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+footer a{color:var(--fraco)}
+
+@media (max-width:640px){
+ .topo img{width:260px}
+ main{padding:28px 14px 12px}
+ .corpo{padding:20px 18px 24px}
+ .cab h2{font-size:1.32rem}
+ .icone{width:64px;height:64px;border-radius:15px}
+ .itens{grid-template-columns:1fr}
+ .telas img{width:148px;height:296px}
+ .botao{width:100%;text-align:center}
+}
 </style>
 </head>
 <body>
-<h1 class="marca"><img src="arcbit-logo.png" alt="Arcbit Games" width="320" height="140"></h1>
-<p>Arcbit Games: desenvolvedor de jogos para Android.</p>
 
-<div class="jogo">
-<img class="icone" src="salario-icone.png" alt="Ícone do Salário Mínimo Simulator" width="72" height="72">
+<header class="topo">
+<h1><img src="arcbit-logo.png" alt="Arcbit Games" width="640" height="280"></h1>
+<p>Jogos para Android</p>
+</header>
+
+<main>
+<p class="rotulo">Lançamento</p>
+<article class="jogo">
+<img class="capa" src="salario-destaque.png" alt="Salário Mínimo Simulator" width="1024" height="500">
+<div class="corpo">
+<div class="cab">
+<img class="icone" src="salario-icone.png" alt="" width="76" height="76">
 <div>
 <h2>Salário Mínimo Simulator</h2>
-<p>Em inglês: Live Brazilian: Minimum Wage</p>
+<span>Em inglês: Live Brazilian: Minimum Wage</span>
 </div>
 </div>
-<img class="destaque" src="salario-destaque.png" alt="Salário Mínimo Simulator" width="1024" height="500">
-<p>Simulador de vida, dos 18 aos 85, no salário mínimo. O boleto não tira férias.</p>
+<p class="chamada">Simulador de vida, dos 18 aos 85, no salário mínimo. O boleto não tira férias.</p>
 <p>Escolha Steve ou Stefany, arrume o primeiro emprego no mural de vagas, saia da casa dos pais e tente fazer o mês caber no salário. A piada é sempre contra a situação, nunca contra quem vive nela.</p>
-<ul>
-<li>18 funções de trabalho em minijogos rápidos, que mudam a cada promoção.</li>
-<li>Namoro, casamento, filhos, bichos de estimação, casa própria e as contas de todo mês.</li>
-<li>Sinuca no bar, pelada no campinho, baile, feira e praça.</li>
-<li>10 finais e dezenas de marcos para descobrir na galeria.</li>
-<li>Pixel art feita à mão e trilha em chiptune. Em português e em inglês.</li>
+<ul class="itens">
+<li>18 funções de trabalho em minijogos rápidos, que mudam a cada promoção</li>
+<li>Namoro, casamento, filhos, bichos de estimação e casa própria</li>
+<li>Aluguel, luz, carnê, cartão, Serasa e aposentadoria</li>
+<li>Sinuca no bar, pelada no campinho, baile, feira e praça</li>
+<li>10 finais e dezenas de marcos para descobrir na galeria</li>
+<li>Pixel art feita à mão, trilha em chiptune, em português e inglês</li>
 </ul>
 <div class="telas">
-<img src="salario-tela-1.png" alt="Tela inicial do jogo" width="144" height="288">
-<img src="salario-tela-2.png" alt="Minijogo de trabalho" width="144" height="288">
-<img src="salario-tela-3.png" alt="Sinuca no bar" width="144" height="288">
-<img src="salario-tela-4.png" alt="A cidade de noite" width="144" height="288">
+<img src="salario-tela-1.png" alt="Tela inicial do jogo" width="172" height="344">
+<img src="salario-tela-2.png" alt="Minijogo de trabalho" width="172" height="344">
+<img src="salario-tela-3.png" alt="Sinuca no bar" width="172" height="344">
+<img src="salario-tela-4.png" alt="A cidade de noite" width="172" height="344">
+<img src="salario-tela-5.png" alt="Viagem" width="172" height="344">
+<img src="salario-tela-6.png" alt="Passeio" width="172" height="344">
 </div>
-<p><a class="loja" href="https://play.google.com/store/apps/details?id=com.umsalario.jogo">Baixar no Google Play</a></p>
-<p><a href="https://sites.google.com/view/um-salario-privacidade">Política de privacidade</a></p>
-<p>Jogo gratuito com anúncios. Uma compra única tira os anúncios para sempre.</p>
+<div class="acoes">
+<a class="botao" href="https://play.google.com/store/apps/details?id=com.umsalario.jogo">Baixar no Google Play</a>
+<a class="fino" href="https://sites.google.com/view/um-salario-privacidade">Política de privacidade</a>
+</div>
+<p class="nota">Jogo gratuito com anúncios. Uma compra única tira os anúncios para sempre.</p>
+</div>
+</article>
 
-<hr>
-
+<p class="rotulo">Também da Arcbit</p>
+<article class="jogo simples">
+<div class="corpo">
+<div class="cab">
+<div class="coracao" aria-hidden="true">
+<svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#fff" d="M2 3h4v1h1v1h2V4h1V3h4v1h1v4h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V9H2V8H1V4h1z"/><path fill="#000" d="M8 5h1v2H8v2h1v2H8v2H7v-2h1V9H7V7h1z"/></svg>
+</div>
+<div>
 <h2>Avoid - Você consegue?</h2>
-<p><a href="https://play.google.com/store/apps/details?id=com.jogo.avoid">Baixar no Google Play</a></p>
-<p><a href="https://sites.google.com/view/avoid-privacidade">Política de privacidade</a></p>
+<span>Jogo para Android</span>
+</div>
+</div>
+<div class="acoes">
+<a class="botao" href="https://play.google.com/store/apps/details?id=com.jogo.avoid">Baixar no Google Play</a>
+<a class="fino" href="https://sites.google.com/view/avoid-privacidade">Política de privacidade</a>
+</div>
+</div>
+</article>
+</main>
 
-<footer>Contato: <a href="mailto:gabriel.britog@outlook.com">gabriel.britog@outlook.com</a></footer>
+<footer>
+<span>© 2026 Arcbit Games</span>
+<span>Contato: <a href="mailto:gabriel.britog@outlook.com">gabriel.britog@outlook.com</a></span>
+</footer>
+
 </body>
 </html>
